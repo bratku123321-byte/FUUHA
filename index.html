@@ -1,9 +1,56 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resell OS v4.1 - Pro Edition</title>
+    
+    <!-- VYPECKOVANÉ SEO & META TAGY -->
+    <title>Resell OS v4.1 Pro | Professional Calculator for Vinted, Chinese Hauls & Import</title>
+    <meta name="description" content="The ultimate online calculator for resellers. Calculate your net profit, shipping from China via agents (LitBuy, OPBuy, ACBuy), fees, and ROI for Vinted, Shopify, or eBay instantly.">
+    <meta name="keywords" content="resell calculator, vinted profit calculator, china import calculator, haul calculator, litbuy calculator, opbuy, acbuy shipping, clothing profit calculator, resell OS">
+    <meta name="author" content="Patrik Šuľaj">
+    <meta name="robots" content="index, follow">
+    
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://patrikdigital.github.io/resell-os/">
+
+    <!-- OPEN GRAPH / SOCIAL MEDIA (Facebook, Messenger, WhatsApp) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://patrikdigital.github.io/resell-os/">
+    <meta property="og:title" content="Resell OS v4.1 Pro | Ultimate Reseller Calculator">
+    <meta property="og:description" content="Calculate your exact profit from China, shipping, weight, agent fees, and Vinted flips in one place.">
+    <meta property="og:image" content="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=ResellOS">
+
+    <!-- TWITTER CARDS -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Resell OS v4.1 Pro | Resell Calculator">
+    <meta name="twitter:description" content="Professional tool for every reseller. Inputs, weights, agents, Vinted and Shopify fees.">
+
+    <!-- FAVICONS & PWA ICONS -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/calculator.png">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/color/180/calculator.png">
+
+    <!-- JSON-LD ŠTRUKTÚROVANÉ DÁTA (SCHEMA.ORG PRE GOOGLE) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Resell OS",
+      "operatingSystem": "All",
+      "applicationCategory": "BusinessApplication",
+      "description": "Professional web calculator for resellers to calculate profit from Chinese hauls, agents, and Vinted flips.",
+      "offers": {
+        "@type": "Offer",
+        "price": "4.99",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Patrik Šuľaj"
+      }
+    }
+    </script>
+
     <!-- Firebase SDK v8 -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
@@ -237,15 +284,16 @@
 
 <div class="wrapper">
 
-    <!-- TOP BAR PRE VÝBER JAZYKA -->
+    <!-- TOP BAR PRE VÝBER JAZYKA (PREDNASTAVENÁ ANJ) -->
     <div class="top-bar">
         <select class="lang-select" id="langSelect" onchange="changeLanguage()">
+            <option value="en" selected>English 🇬🇧</option>
             <option value="sk">Slovenčina 🇸🇰</option>
             <option value="cz">Čeština 🇨🇿</option>
-            <option value="en">English 🇬🇧</option>
             <option value="de">Deutsch 🇩🇪</option>
             <option value="pl">Polski 🇵🇱</option>
             <option value="hu">Magyar 🇭🇺</option>
+            <option value="uk">Українська 🇺🇦</option>
         </select>
     </div>
 
@@ -254,48 +302,48 @@
         <div class="paywall-container">
 
             <div class="pw-card">
-                <div class="pw-title" id="t-pw-title">CENNÍK PRÍSTUPOV</div>
+                <div class="pw-title" id="t-pw-title">ACCESS PRICING</div>
                 <div class="price-row">
-                    <span id="t-pw-sub">Mesačné predplatné (30 DNÍ)</span>
-                    <span class="price">4.99 € / mes.</span>
+                    <span id="t-pw-sub">Monthly Subscription (30 DAYS)</span>
+                    <span class="price">4.99 € / mo.</span>
                 </div>
                 <div class="price-row">
-                    <span id="t-pw-vip">VIP Balík (30 Dní + Discord)</span>
-                    <span class="price">9.99 € / mes.</span>
+                    <span id="t-pw-vip">VIP Bundle (30 Days + Discord)</span>
+                    <span class="price">9.99 € / mo.</span>
                 </div>
             </div>
 
             <div class="pw-card">
                 <div class="notice-box" id="t-pw-notice">
-                    ⚠️ <b>DÔLEŽITÉ:</b> Pri odosielaní platby uveď do <b>poznámky pre príjemcu svoj E-mail</b>. Naň ti pošlem nový mesačný kód. Nezabudni skontrolovať aj priečinok <b>Spam</b>!
+                    ⚠️ <b>IMPORTANT:</b> When making the payment, please include your <b>Email in the transfer note</b> so we can send your activation code. Don't forget to check your <b>Spam</b> folder!
                 </div>
 
-                <div class="pw-title" id="t-pw-paymethod">Platba prevodom / QR kódom</div>
-                <div class="sub-text" id="t-pw-desc">Po zaplatení ti príde aktivačný kód na e-mail / do správy.</div>
+                <div class="pw-title" id="t-pw-paymethod">Bank Transfer / QR Code</div>
+                <div class="sub-text" id="t-pw-desc">After payment, an activation code will be sent to your email/message.</div>
 
                 <div class="iban-box">SK55 1100 0000 0029 7011 1093</div>
-                <div class="sub-text"><span id="t-pw-receiver">Meno príjemcu</span>: <b>Patrik Šuľaj</b></div>
+                <div class="sub-text"><span id="t-pw-receiver">Recipient Name</span>: <b>Patrik Šuľaj</b></div>
 
                 <div class="qr-container">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=SK5511000000002970111093" class="qr-img" alt="Platobný QR kód">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=SK5511000000002970111093" class="qr-img" alt="Payment QR Code">
                 </div>
             </div>
 
             <div class="pw-card">
-                <div class="sub-text" style="text-align: left; margin-bottom: 8px;" id="t-pw-enter">Máš už kód? Zadaj svoj e-mail a aktivačný kód.</div>
-                <input type="email" id="input-email" class="pw-input" placeholder="Tvoj E-mail">
-                <input type="text" id="input-code" class="pw-input" placeholder="Zadaj aktivačný kód">
-                <button class="pw-btn" onclick="verifyCode()" id="t-pw-btn">ODOMKNÚŤ KALKULAČKU</button>
+                <div class="sub-text" style="text-align: left; margin-bottom: 8px;" id="t-pw-enter">Got a code? Enter your email and activation code.</div>
+                <input type="email" id="input-email" class="pw-input" placeholder="Your E-mail">
+                <input type="text" id="input-code" class="pw-input" placeholder="Enter activation code">
+                <button class="pw-btn" onclick="verifyCode()" id="t-pw-btn">UNLOCK CALCULATOR</button>
                 <div id="pw-error"></div>
             </div>
 
-            <!-- NOVÉ OKIENKO NA PODPORU NA PAYWALLE -->
+            <!-- PODPORA NA PAYWALLE -->
             <div class="pw-card" style="border-color: var(--accent-cyan);">
-                <div class="pw-title" style="font-size: 15px;" id="t-pw-sup-title">Máš problém s platbou alebo kódom?</div>
-                <div class="sub-text" style="text-align: left; margin-bottom: 10px;" id="t-pw-sup-desc">Napíš nám priamo sem a vyriešime to (upozornenie pôjde na bratku123321@gmail.com).</div>
-                <input type="email" id="paywall-support-email" class="pw-input" placeholder="Tvoj E-mail">
-                <input type="text" id="paywall-support-msg" class="pw-input" placeholder="Napíš, aký je problém...">
-                <button class="pw-btn" onclick="sendPaywallSupport()" id="t-pw-sup-btn" style="background-color: var(--bg-main); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);">Odoslať správu na podporu</button>
+                <div class="pw-title" style="font-size: 15px;" id="t-pw-sup-title">Having trouble with payment or code?</div>
+                <div class="sub-text" style="text-align: left; margin-bottom: 10px;" id="t-pw-sup-desc">Write to us directly here and we'll resolve it (notifications go to bratku123321@gmail.com).</div>
+                <input type="email" id="paywall-support-email" class="pw-input" placeholder="Your E-mail">
+                <input type="text" id="paywall-support-msg" class="pw-input" placeholder="Describe your issue...">
+                <button class="pw-btn" onclick="sendPaywallSupport()" id="t-pw-sup-btn" style="background-color: var(--bg-main); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);">Send Support Message</button>
                 <div id="paywall-support-status" style="font-size: 13px; margin-top: 10px; color: var(--accent-green); display: none;"></div>
             </div>
 
@@ -305,9 +353,9 @@
     <!-- 2. HLAVNÁ KALKULAČKA -->
     <div id="main-app">
         <div class="tab-nav">
-            <button class="tab-btn active" id="tabBtnChina" onclick="switchMainTab('chinaTab', this)">1. Čína / Multi-Item Import</button>
+            <button class="tab-btn active" id="tabBtnChina" onclick="switchMainTab('chinaTab', this)">1. China / Multi-Item Import</button>
             <button class="tab-btn" id="tabBtnVinted" onclick="switchMainTab('vintedTab', this)">2. Vinted / Local Flip</button>
-            <button class="tab-btn" id="tabBtnFeedback" onclick="switchMainTab('feedbackTab', this)">3. Podpora / Feedback</button>
+            <button class="tab-btn" id="tabBtnFeedback" onclick="switchMainTab('feedbackTab', this)">3. Support / Feedback</button>
         </div>
 
         <!-- TAB 1: CHINA MULTI-ITEM -->
@@ -315,17 +363,17 @@
             <div class="dashboard">
                 <div class="panel">
                     <div class="section-title">
-                        <span id="t-c1-items">1. Predmety v Haule</span>
-                        <button class="btn-add" onclick="addNewItem()" id="t-c1-add">+ Nový Predmet</button>
+                        <span id="t-c1-items">1. Items in Haul</span>
+                        <button class="btn-add" onclick="addNewItem()" id="t-c1-add">+ New Item</button>
                     </div>
 
                     <div class="item-tabs-bar" id="itemTabsBar"></div>
                     <div id="itemContentsContainer"></div>
 
-                    <div class="section-title" id="t-c1-logistics">2. Agent & Logistika Balíka</div>
+                    <div class="section-title" id="t-c1-logistics">2. Agent & Package Logistics</div>
                     <div class="grid-2">
                         <div class="group">
-                            <label id="t-c1-agentlbl">Agent Platforma</label>
+                            <label id="t-c1-agentlbl">Agent Platform</label>
                             <select id="c1_agent" onchange="calcChina()">
                                 <option value="litbuy">LitBuy (3.5% TopUp)</option>
                                 <option value="opbuy">OPBuy (3.0% TopUp)</option>
@@ -333,31 +381,31 @@
                             </select>
                         </div>
                         <div class="group">
-                            <label id="t-c1-countrylbl">Cieľová Krajina (Doručenie)</label>
+                            <label id="t-c1-countrylbl">Destination Country</label>
                             <select id="c1_country" onchange="calcChina()">
-                                <option value="SK">Slovensko (€13.8/kg)</option>
-                                <option value="CZ">Česko (€13.5/kg)</option>
-                                <option value="DE">Nemecko (€12.9/kg)</option>
-                                <option value="PL">Poľsko (€13.0/kg)</option>
-                                <option value="HU">Maďarsko (€14.1/kg)</option>
+                                <option value="SK">Slovakia (€13.8/kg)</option>
+                                <option value="CZ">Czechia (€13.5/kg)</option>
+                                <option value="DE">Germany (€12.9/kg)</option>
+                                <option value="PL">Poland (€13.0/kg)</option>
+                                <option value="HU">Hungary (€14.1/kg)</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="checkbox-grid">
-                        <div class="checkbox-item"><input type="checkbox" id="c1_cornerProtect" onchange="calcChina()"><label for="c1_cornerProtect" id="t-c1-cb1">+ Kartónové rohy (+1.5€)</label></div>
-                        <div class="checkbox-item"><input type="checkbox" id="c1_bubbleWrap" onchange="calcChina()"><label for="c1_bubbleWrap" id="t-c1-cb2">+ Bublinková fólia (+2€)</label></div>
-                        <div class="checkbox-item"><input type="checkbox" id="c1_moistureBag" onchange="calcChina()"><label for="c1_moistureBag" id="t-c1-cb3">+ Vodotesný obal (+1€)</label></div>
-                        <div class="checkbox-item"><input type="checkbox" id="c1_insurance" checked onchange="calcChina()"><label for="c1_insurance" id="t-c1-cb4">+ Poistenie balíka (3% z ceny)</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="c1_cornerProtect" onchange="calcChina()"><label for="c1_cornerProtect" id="t-c1-cb1">+ Carton Corners (+1.5€)</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="c1_bubbleWrap" onchange="calcChina()"><label for="c1_bubbleWrap" id="t-c1-cb2">+ Bubble Wrap (+2€)</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="c1_moistureBag" onchange="calcChina()"><label for="c1_moistureBag" id="t-c1-cb3">+ Waterproof Bag (+1€)</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="c1_insurance" checked onchange="calcChina()"><label for="c1_insurance" id="t-c1-cb4">+ Package Insurance (3%)</label></div>
                     </div>
 
-                    <div class="section-title" id="t-c1-sellplat">3. Predajná Platforma</div>
+                    <div class="section-title" id="t-c1-sellplat">3. Selling Platform</div>
                     <div class="group">
-                        <label id="t-c1-sellplatlbl">Kde budeš veci predávať?</label>
+                        <label id="t-c1-sellplatlbl">Where will you sell items?</label>
                         <select id="c1_platform" onchange="calcChina()">
-                            <option value="vinted">Vinted / Osobne (0% poplatok)</option>
-                            <option value="shopify">Shopify Store (2.9% + 0.30€)</option>
-                            <option value="ebay">eBay (12.8% + 0.35€)</option>
+                            <option value="vinted">Vinted / In-Person (0% fee)</option>
+                            <option value="shopify">Shopify Store (2.9% + €0.30)</option>
+                            <option value="ebay">eBay (12.8% + €0.35)</option>
                             <option value="stockx">StockX (12%)</option>
                         </select>
                     </div>
@@ -365,30 +413,30 @@
 
                 <!-- RESULT PANEL -->
                 <div class="panel results-panel">
-                    <div class="section-title" id="t-c1-overview">Celkový Prehľad Haulu</div>
+                    <div class="section-title" id="t-c1-overview">Haul Overview</div>
                     <div class="metrics-grid">
                         <div class="metric-card">
-                            <div class="title" id="t-c1-netprof">Čistý Zisk</div>
+                            <div class="title" id="t-c1-netprof">Net Profit</div>
                             <div id="c1_netProfit" class="value green">0.00 €</div>
                         </div>
                         <div class="metric-card">
-                            <div class="title">Celkový ROI</div>
+                            <div class="title">Total ROI</div>
                             <div id="c1_roi" class="value purple">0%</div>
                         </div>
                     </div>
 
                     <div class="breakdown">
-                        <div class="b-row"><span id="t-c1-b1">Cena tovaru celkovo:</span><span id="c1_resProductEur">0.00 €</span></div>
-                        <div class="b-row"><span id="t-c1-b2">Finálna váha balíka:</span><span id="c1_resChargedWeight">0 g</span></div>
-                        <div class="b-row"><span id="t-c1-b3">Spoločné Poštovné (s doplatkami):</span><span id="c1_resChinaShip">0.00 €</span></div>
-                        <div class="b-row"><span id="t-c1-b4">Poplatky & Balenie:</span><span id="c1_resPackFees">0.00 €</span></div>
-                        <div class="b-row" style="font-weight: bold; margin-top: 6px; color: #fff;"><span id="t-c1-b5">Celkové Náklady (Nákup):</span><span id="c1_resTotalCost">0.00 €</span></div>
-                        <div class="b-row green" style="font-weight: bold;"><span id="t-c1-b6">Plánovaná Tržba (Predaj):</span><span id="c1_resTotalSell">0.00 €</span></div>
-                        <div class="b-row purple" style="font-weight: bold; margin-top: 4px;"><span id="t-c1-b7">Min. Predajná Cena (Break-Even):</span><span id="c1_resBreakEven">0.00 €</span></div>
+                        <div class="b-row"><span id="t-c1-b1">Total Product Price:</span><span id="c1_resProductEur">0.00 €</span></div>
+                        <div class="b-row"><span id="t-c1-b2">Final Package Weight:</span><span id="c1_resChargedWeight">0 g</span></div>
+                        <div class="b-row"><span id="t-c1-b3">Shared Shipping:</span><span id="c1_resChinaShip">0.00 €</span></div>
+                        <div class="b-row"><span id="t-c1-b4">Fees & Packaging:</span><span id="c1_resPackFees">0.00 €</span></div>
+                        <div class="b-row" style="font-weight: bold; margin-top: 6px; color: #fff;"><span id="t-c1-b5">Total Cost (Buy):</span><span id="c1_resTotalCost">0.00 €</span></div>
+                        <div class="b-row green" style="font-weight: bold;"><span id="t-c1-b6">Planned Revenue (Sell):</span><span id="c1_resTotalSell">0.00 €</span></div>
+                        <div class="b-row purple" style="font-weight: bold; margin-top: 4px;"><span id="t-c1-b7">Min. Selling Price (Break-Even):</span><span id="c1_resBreakEven">0.00 €</span></div>
                     </div>
 
-                    <div id="c1_status" class="status-pill bg-green">ZISKOVÝ HAUL</div>
-                    <div id="c1_riskBox" class="risk-box" id="t-c1-risk">⚠️ VAROVANIE: Balík presahuje 10kg alebo kombinuje rizikový tovar (parfém/batérie/luxus)! Hrozí vyššia šanca colnej kontroly alebo nútené rozdelenie do špeciálnych Sensitive liniek.</div>
+                    <div id="c1_status" class="status-pill bg-green">PROFITABLE HAUL</div>
+                    <div id="c1_riskBox" class="risk-box" id="t-c1-risk">⚠️ WARNING: Package exceeds 10kg or combines risky items (perfume/batteries/luxury)! Higher chance of customs inspection or mandatory split into special Sensitive lines.</div>
                 </div>
             </div>
         </div>
@@ -397,35 +445,35 @@
         <div id="vintedTab" class="tab-content">
             <div class="dashboard">
                 <div class="panel">
-                    <div class="section-title" id="t-v-title">Vinted / Lokálny Flip</div>
+                    <div class="section-title" id="t-v-title">Vinted / Local Flip</div>
                     <div class="grid-2">
-                        <div class="group"><label id="t-v-buy">Nákupná cena (€)</label><input type="number" id="v_buyPrice" value="45" oninput="calcVinted()"></div>
-                        <div class="group"><label id="t-v-fees">Pošta + Poplatky (€)</label><input type="number" id="v_buyFees" value="4.20" oninput="calcVinted()"></div>
+                        <div class="group"><label id="t-v-buy">Buy Price (€)</label><input type="number" id="v_buyPrice" value="45" oninput="calcVinted()"></div>
+                        <div class="group"><label id="t-v-fees">Shipping + Fees (€)</label><input type="number" id="v_buyFees" value="4.20" oninput="calcVinted()"></div>
                     </div>
                     <div class="grid-2">
-                        <div class="group"><label id="t-v-reno">Oprava / Čistenie (€)</label><input type="number" id="v_renovation" value="3.00" oninput="calcVinted()"></div>
-                        <div class="group"><label id="t-v-sell">Predajná cena (€)</label><input type="number" id="v_sellPrice" value="95" oninput="calcVinted()"></div>
+                        <div class="group"><label id="t-v-reno">Repair / Cleaning (€)</label><input type="number" id="v_renovation" value="3.00" oninput="calcVinted()"></div>
+                        <div class="group"><label id="t-v-sell">Sell Price (€)</label><input type="number" id="v_sellPrice" value="95" oninput="calcVinted()"></div>
                     </div>
                     <div class="group">
-                        <label id="t-v-plat">Predajná Platforma</label>
+                        <label id="t-v-plat">Selling Platform</label>
                         <select id="v_sellPlatform" onchange="calcVinted()">
-                            <option value="vinted">Vinted / Osobne (0%)</option>
-                            <option value="shopify">Shopify (2.9% + 0.30€)</option>
-                            <option value="ebay">eBay (12.8% + 0.35€)</option>
+                            <option value="vinted">Vinted / In-Person (0%)</option>
+                            <option value="shopify">Shopify (2.9% + €0.30)</option>
+                            <option value="ebay">eBay (12.8% + €0.35)</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="panel results-panel">
-                    <div class="section-title" id="t-v-reshead">Výsledok Lokálneho Flipu</div>
+                    <div class="section-title" id="t-v-reshead">Local Flip Result</div>
                     <div class="metrics-grid">
-                        <div class="metric-card"><div class="title" id="t-v-netprof">Čistý Zisk</div><div id="v_netProfit" class="value green">0.00 €</div></div>
+                        <div class="metric-card"><div class="title" id="t-v-netprof">Net Profit</div><div id="v_netProfit" class="value green">0.00 €</div></div>
                         <div class="metric-card"><div class="title">ROI</div><div id="v_roi" class="value purple">0%</div></div>
                     </div>
                     <div class="breakdown">
-                        <div class="b-row"><span id="t-v-b1">Celkové Náklady:</span><span id="v_resTotalBuy">0.00 €</span></div>
-                        <div class="b-row"><span id="t-v-b2">Poplatok za predaj:</span><span id="v_resSellFee">0.00 €</span></div>
-                        <div class="b-row" style="font-weight: bold; color: #fff;"><span id="t-v-b3">Čistý Výnos:</span><span id="v_resNetYield">0.00 €</span></div>
+                        <div class="b-row"><span id="t-v-b1">Total Costs:</span><span id="v_resTotalBuy">0.00 €</span></div>
+                        <div class="b-row"><span id="t-v-b2">Selling Fee:</span><span id="v_resSellFee">0.00 €</span></div>
+                        <div class="b-row" style="font-weight: bold; color: #fff;"><span id="t-v-b3">Net Yield:</span><span id="v_resNetYield">0.00 €</span></div>
                     </div>
                     <div id="v_status" class="status-pill bg-green">SUPER FLIP</div>
                 </div>
@@ -435,16 +483,16 @@
         <!-- TAB 3: FEEDBACK / SUPPORT -->
         <div id="feedbackTab" class="tab-content">
             <div class="panel" style="max-width: 600px; margin: 0 auto;">
-                <div class="section-title" id="t-fb-title">Podpora a návrhy na zlepšenie</div>
+                <div class="section-title" id="t-fb-title">Support and Suggestions</div>
                 <div class="group">
-                    <label id="t-fb-email">Váš E-mail (voliteľné)</label>
-                    <input type="email" id="fb-email" placeholder="vas@email.com">
+                    <label id="t-fb-email">Your Email (optional)</label>
+                    <input type="email" id="fb-email" placeholder="your@email.com">
                 </div>
                 <div class="group">
-                    <label id="t-fb-msg">Návrh na zlepšenie / Správa</label>
-                    <input type="text" id="fb-msg" placeholder="Čo by sme mohli v aplikácii vylepšiť?">
+                    <label id="t-fb-msg">Suggestion / Message</label>
+                    <input type="text" id="fb-msg" placeholder="What could we improve in the app?">
                 </div>
-                <button class="pw-btn" onclick="sendFeedback()" id="t-fb-btn" style="margin-top: 10px;">Odoslať správu</button>
+                <button class="pw-btn" onclick="sendFeedback()" id="t-fb-btn" style="margin-top: 10px;">Send Message</button>
                 <p id="fb-status" style="font-size: 13px; margin-top: 12px; text-align: center; color: var(--accent-green); display: none;"></p>
             </div>
         </div>
@@ -454,7 +502,6 @@
 
 <!-- FIREBASE & AUTH & APP LOGIC SCRIPT -->
 <script>
-  // FIREBASE CONFIGURATION
   const firebaseConfig = {
     apiKey: "AIzaSyC4uUl6zjjycoNI04bJGUgnXZ_rqvv6aDU",
     authDomain: "resell-calculator-383ce.firebaseapp.com",
@@ -469,7 +516,6 @@
   firebase.initializeApp(firebaseConfig);
   const db = firebase.database();
 
-  // DEVICE ID GENERATOR
   function getDeviceId() {
       let id = localStorage.getItem('resell_device_id');
       if (!id) {
@@ -479,21 +525,20 @@
       return id;
   }
 
-  // OVERENIE KÓDU VOČI FIREBASE DATABÁZE (S PODPOROU 24H A MESAČNÝCH KÓDOV)
   function verifyCode() {
       const inputCode = document.getElementById('input-code').value.trim().toUpperCase();
       const errEl = document.getElementById('pw-error');
       const myDeviceId = getDeviceId();
 
       if (!inputCode) {
-          errEl.innerText = "Zadaj prosím aktivačný kód!";
+          errEl.innerText = "Please enter an activation code!";
           errEl.style.display = "block";
           return;
       }
 
       db.ref('codes/' + inputCode).once('value').then((snapshot) => {
           if (!snapshot.exists()) {
-              errEl.innerText = "Neplatný aktivačný kód!";
+              errEl.innerText = "Invalid activation code!";
               errEl.style.display = "block";
               return;
           }
@@ -501,26 +546,20 @@
           const data = snapshot.val();
           const now = Date.now();
 
-          // AK JE TO 24-HODINOVÝ KÓD
           if (data.type === "24hour") {
-              const hours24 = 24 * 60 * 60 * 1000; // 24 hodín v milisekundách
-
-              // Ak už kód v minulosti vypršal
+              const hours24 = 24 * 60 * 60 * 1000;
               if (data.activatedAt && now > (data.activatedAt + hours24)) {
-                  errEl.innerText = "Platnosť tohto 24-hodinového kódu vypršala!";
+                  errEl.innerText = "This 24-hour code has expired!";
                   errEl.style.display = "block";
                   return;
               }
 
-              // Kontrola zariadenia
               if (data.deviceId && data.deviceId !== myDeviceId) {
-                  errEl.innerText = "Tento kód už bol použitý na inom zariadení!";
+                  errEl.innerText = "This code has already been used on another device!";
                   errEl.style.display = "block";
               } else {
                   let updateData = { deviceId: myDeviceId };
-                  if (!data.activatedAt) {
-                      updateData.activatedAt = now;
-                  }
+                  if (!data.activatedAt) updateData.activatedAt = now;
                   db.ref('codes/' + inputCode).update(updateData);
                   
                   localStorage.setItem('resell_auth_code', inputCode);
@@ -529,11 +568,9 @@
                   errEl.style.display = "none";
                   unlockApp();
               }
-          } 
-          // AK JE TO ŠTANDARDNÝ MESAČNÝ KÓD
-          else {
+          } else {
               if (data.deviceId && data.deviceId !== myDeviceId) {
-                  errEl.innerText = "Tento kód už bol použitý na inom zariadení!";
+                  errEl.innerText = "This code has already been used on another device!";
                   errEl.style.display = "block";
               } else {
                   db.ref('codes/' + inputCode).update({ deviceId: myDeviceId });
@@ -546,12 +583,11 @@
           }
       }).catch(error => {
           console.error("Firebase error:", error);
-          errEl.innerText = "Chyba pripojenia k databáze!";
+          errEl.innerText = "Database connection error!";
           errEl.style.display = "block";
       });
   }
 
-  // AUTO-LOGIN KONTROLA PRI ŠTARTE
   window.onload = function() {
       const savedCode = localStorage.getItem('resell_auth_code');
       const isPaid = localStorage.getItem('resell_is_paid');
@@ -564,7 +600,6 @@
                   const myDeviceId = getDeviceId();
                   const now = Date.now();
 
-                  // Ak je to 24h kód, overíme či nevypršal čas
                   if (data.type === "24hour" && data.activatedAt) {
                       const hours24 = 24 * 60 * 60 * 1000;
                       if (now > (data.activatedAt + hours24)) {
@@ -586,6 +621,7 @@
           lockApp();
       }
 
+      changeLanguage(); // Inicializujem preklady na predvolenú ANJ
       addNewItem();
       calcVinted();
   }
@@ -600,50 +636,48 @@
       document.getElementById('main-app').style.display = 'none';
   }
 
-  // ODOSLANIE PROBLÉMU Z PAYWALLU (Smeruje do Firebase pre bratku123321@gmail.com)
   function sendPaywallSupport() {
       const email = document.getElementById('paywall-support-email').value.trim();
       const msg = document.getElementById('paywall-support-msg').value.trim();
       const status = document.getElementById('paywall-support-status');
 
       if (!msg) {
-          alert('Prosím napíš, aký je problém.');
+          alert('Please describe your issue.');
           return;
       }
 
       db.ref('support_requests').push({
           targetEmail: "bratku123321@gmail.com",
-          userEmail: email || 'Anonym',
+          userEmail: email || 'Anonymous',
           message: msg,
           timestamp: Date.now()
       }).then(() => {
-          status.innerText = 'Správa bola úspešne odoslaná! Ozveme sa ti na e-mail.';
+          status.innerText = 'Message sent successfully! We will contact you via email.';
           status.style.display = 'block';
           document.getElementById('paywall-support-email').value = '';
           document.getElementById('paywall-support-msg').value = '';
           setTimeout(() => status.style.display = 'none', 4000);
       }).catch(err => {
-          alert('Chyba pri odosielaní: ' + err.message);
+          alert('Error sending message: ' + err.message);
       });
   }
 
-  // FEEDBACK ODOSLANIE DO FIREBASE
   function sendFeedback() {
       const email = document.getElementById('fb-email').value.trim();
       const msg = document.getElementById('fb-msg').value.trim();
       const status = document.getElementById('fb-status');
 
       if (!msg) {
-          alert('Prosím zadaj text správy.');
+          alert('Please enter a message.');
           return;
       }
 
       db.ref('feedback').push({
-          email: email || 'Anonym',
+          email: email || 'Anonymous',
           message: msg,
           timestamp: Date.now()
       }).then(() => {
-          status.innerText = 'Správa bola úspešne odoslaná!';
+          status.innerText = 'Message sent successfully!';
           status.style.display = 'block';
           document.getElementById('fb-email').value = '';
           document.getElementById('fb-msg').value = '';
@@ -651,8 +685,21 @@
       });
   }
 
-  // JAZYKOVÉ PREKLADY (SK, CZ, EN, DE, PL, HU)
   const translations = {
+      en: {
+          pwTitle: "ACCESS PRICING", sub: "Monthly Subscription (30 DAYS)", vip: "VIP Bundle (30 Days + Discord)",
+          notice: "⚠️ <b>IMPORTANT:</b> When making the payment, please include your <b>Email in the transfer note</b> so we can send your activation code. Don't forget to check your <b>Spam</b> folder!",
+          paymethod: "Bank Transfer / QR Code", desc: "After payment, an activation code will be sent to your email/message.", receiver: "Recipient Name",
+          enter: "Got a code? Enter your email and activation code.", btn: "UNLOCK CALCULATOR",
+          supTitle: "Having trouble with payment or code?", supDesc: "Write to us directly here and we'll resolve it (notifications go to bratku123321@gmail.com).", supBtn: "Send Support Message",
+          tab1: "1. China / Multi-Item Import", tab2: "2. Vinted / Local Flip", tab3: "3. Support / Feedback",
+          c1Items: "1. Items in Haul", c1Add: "+ New Item", c1Log: "Agent & Package Logistics", c1Agent: "Agent Platform", c1Country: "Destination Country",
+          cb1: "+ Carton Corners (+1.5€)", cb2: "+ Bubble Wrap (+2€)", cb3: "+ Waterproof Bag (+1€)", cb4: "+ Package Insurance (3%)",
+          c1SellPlat: "3. Selling Platform", c1SellPlatLbl: "Where will you sell items?", c1Over: "Haul Overview", c1Net: "Net Profit",
+          b1: "Total Product Price:", b2: "Final Package Weight:", b3: "Shared Shipping:", b4: "Fees & Packaging:", b5: "Total Cost (Buy):", b6: "Planned Revenue (Sell):", b7: "Min. Selling Price (Break-Even):",
+          vTitle: "Vinted / Local Flip", vBuy: "Buy Price (€)", vFees: "Shipping + Fees (€)", vReno: "Repair / Cleaning (€)", vSell: "Sell Price (€)", vPlat: "Selling Platform", vRes: "Local Flip Result", vNet: "Net Profit", vb1: "Total Costs:", vb2: "Selling Fee:", vb3: "Net Yield:",
+          fbTitle: "Support and Suggestions", fbEmail: "Your Email (optional)", fbMsg: "Suggestion / Message", fbBtn: "Send Message"
+      },
       sk: {
           pwTitle: "CENNÍK PRÍSTUPOV", sub: "Mesačné predplatné (30 DNÍ)", vip: "VIP Balík (30 Dní + Discord)",
           notice: "⚠️ <b>DÔLEŽITÉ:</b> Pri odosielaní platby uveď do <b>poznámky pre príjemcu svoj E-mail</b>. Naň ti pošlem nový mesačný kód. Nezabudni skontrolovať aj priečinok <b>Spam</b>!",
@@ -680,20 +727,6 @@
           b1: "Cena zboží celkově:", b2: "Finální váha balíku:", b3: "Společné Poštovné (s doplatky):", b4: "Poplatky & Balení:", b5: "Celkové Náklady (Nákup):", b6: "Plánovaná Tržba (Prodej):", b7: "Min. Prodejní Cena (Break-Even):",
           vTitle: "Vinted / Lokální Flip", vBuy: "Nákupní cena (€)", vFees: "Pošta + Poplatky (€)", vReno: "Oprava / Čištění (€)", vSell: "Prodejní cena (€)", vPlat: "Prodejní Platforma", vRes: "Výsledek Lokálního Flipu", vNet: "Čistý Zisk", vb1: "Celkové Náklady:", vb2: "Poplatek za prodej:", vb3: "Čistý Výnos:",
           fbTitle: "Podpora a návrhy na zlepšení", fbEmail: "Váš E-mail (volitelné)", fbMsg: "Návrh na zlepšení / Zpráva", fbBtn: "Odeslat zprávu"
-      },
-      en: {
-          pwTitle: "ACCESS PRICING", sub: "Monthly Subscription (30 DAYS)", vip: "VIP Bundle (30 Days + Discord)",
-          notice: "⚠️ <b>IMPORTANT:</b> Include your <b>Email in the transfer note</b> so we can send your activation code.",
-          paymethod: "Bank Transfer / QR Code", desc: "Activation code will be sent to your email after payment.", receiver: "Recipient Name",
-          enter: "Got a code? Enter your email and activation code.", btn: "UNLOCK CALCULATOR",
-          supTitle: "Having trouble with payment or code?", supDesc: "Write to us directly here and we'll resolve it.", supBtn: "Send Support Message",
-          tab1: "1. China / Multi-Item Import", tab2: "2. Vinted / Local Flip", tab3: "3. Support / Feedback",
-          c1Items: "1. Items in Haul", c1Add: "+ New Item", c1Log: "Agent & Package Logistics", c1Agent: "Agent Platform", c1Country: "Destination Country",
-          cb1: "+ Carton Corners (+1.5€)", cb2: "+ Bubble Wrap (+2€)", cb3: "+ Waterproof Bag (+1€)", cb4: "+ Package Insurance (3%)",
-          c1SellPlat: "3. Selling Platform", c1SellPlatLbl: "Where will you sell items?", c1Over: "Haul Overview", c1Net: "Net Profit",
-          b1: "Total Product Price:", b2: "Final Package Weight:", b3: "Shared Shipping:", b4: "Fees & Packaging:", b5: "Total Cost (Buy):", b6: "Planned Revenue (Sell):", b7: "Min. Selling Price (Break-Even):",
-          vTitle: "Vinted / Local Flip", vBuy: "Buy Price (€)", vFees: "Shipping + Fees (€)", vReno: "Repair / Cleaning (€)", vSell: "Sell Price (€)", vPlat: "Selling Platform", vRes: "Local Flip Result", vNet: "Net Profit", vb1: "Total Costs:", vb2: "Selling Fee:", vb3: "Net Yield:",
-          fbTitle: "Support and Suggestions", fbEmail: "Your Email (optional)", fbMsg: "Suggestion / Message", fbBtn: "Send Message"
       },
       de: {
           pwTitle: "ZUGANGSPREISE", sub: "Monatsabo (30 TAGE)", vip: "VIP Paket (30 Tage + Discord)",
@@ -736,12 +769,26 @@
           b1: "Termékek ára összesen:", b2: "Csomag súlya:", b3: "Postaköltség:", b4: "Díjak és csomagolás:", b5: "Összes Költség:", b6: "Tervezett Bevétel:", b7: "Min. Eladási Ár (Break-Even):",
           vTitle: "Vinted / Helyi Flip", vBuy: "Vásárlási ár (€)", vFees: "Posta + Díjak (€)", vReno: "Tisztítás (€)", vSell: "Eladási ár (€)", vPlat: "Platform", vRes: "Eredmény", vNet: "Tiszta Haszon", vb1: "Összes Költség:", vb2: "Eladási díj:", vb3: "Nettó Hozam:",
           fbTitle: "Támogatás és Javaslatok", fbEmail: "E-mail címed (opcionális)", fbMsg: "Üzenet / Javaslat", fbBtn: "Üzenet küldése"
+      },
+      uk: {
+          pwTitle: "ВАРТІСТЬ ДОСТУПУ", sub: "Місячна підписка (30 ДНІВ)", vip: "VIP Пакет (30 Днів + Discord)",
+          notice: "⚠️ <b>ВАЖЛИВО:</b> Під час здійснення платежу вкажіть свою <b>Ел. пошту в призначенні платежу</b>, щоб ми могли надіслати вам код активації. Не забудьте перевірити папки <b>Спам</b>!",
+          paymethod: "Банківський переказ / QR-код", desc: "Після оплати код активації надійде на вашу електронну пошту.", receiver: "Отримувач",
+          enter: "Маєте код? Введіть свою ел. пошту та код активації.", btn: "РОЗБЛОКУВАТИ КАЛЬКУЛЯТОР",
+          supTitle: "Виникли проблеми з оплатою чи кодом?", supDesc: "Напишіть нам сюди безпосередньо, і ми все вирішимо (сповіщення підуть на bratku123321@gmail.com).", supBtn: "Надіслати повідомлення підтримці",
+          tab1: "1. Китай / Імпорт", tab2: "2. Vinted / Локальний Фліп", tab3: "3. Підтримка / Фідбек",
+          c1Items: "1. Товари в посилці", c1Add: "+ Новий товар", c1Log: "Агент та Логістика", c1Agent: "Платформа агента", c1Country: "Країна призначення",
+          cb1: "+ Куточки для коробки (+1.5€)", cb2: "+ Пухирчаста плівка (+2€)", cb3: "+ Водонепроникний пакет (+1€)", cb4: "+ Страхування посилки (3%)",
+          c1SellPlat: "3. Платформа для продажу", c1SellPlatLbl: "Де ви будете продавати товари?", c1Over: "Огляд посилки", c1Net: "Чистий прибуток",
+          b1: "Загальна ціна товарів:", b2: "Кінцева вага посилки:", b3: "Спільна доставка:", b4: "Комісії та пакування:", b5: "Загальні витрати (купівля):", b6: "Плановий дохід (продаж):", b7: "Мін. ціна продажу (без збитків):",
+          vTitle: "Vinted / Локальний Фліп", vBuy: "Ціна купівлі (€)", vFees: "Доставка + комісії (€)", vReno: "Ремонт / Чистка (€)", vSell: "Ціна продажу (€)", vPlat: "Платформа продажу", vRes: "Результат фліпу", vNet: "Чистий прибуток", vb1: "Загальні витрати:", vb2: "Комісія за продаж:", vb3: "Чистий дохід:",
+          fbTitle: "Підтримка та пропозиції", fbEmail: "Ваша ел. пошта (необов'язково)", fbMsg: "Пропозиція / Повідомлення", fbBtn: "Надіслати повідомлення"
       }
   };
 
   function changeLanguage() {
       const lang = document.getElementById('langSelect').value;
-      const t = translations[lang] || translations['sk'];
+      const t = translations[lang] || translations['en'];
 
       document.getElementById('t-pw-title').innerText = t.pwTitle;
       document.getElementById('t-pw-sub').innerText = t.sub;
@@ -801,7 +848,6 @@
       document.getElementById('t-fb-btn').innerText = t.fbBtn;
   }
 
-  // KALKULAČKA A INTERAKTÍVNE FUNKCIE
   let items = [];
   let activeItemId = null;
 
@@ -830,7 +876,7 @@
           };
       }
       
-      const newItem = { id: itemId, name: `Predmet #${itemNumber}`, ...template };
+      const newItem = { id: itemId, name: `Item #${itemNumber}`, ...template };
       items.push(newItem);
       renderTabs();
       selectItem(itemId);
@@ -882,22 +928,22 @@
           content.innerHTML = `
               <div class="grid-2">
                   <div class="group">
-                      <label>Názov / Označenie</label>
+                      <label>Item Name</label>
                       <input type="text" value="${item.name}" onchange="updateItemData(${item.id}, 'name', this.value)">
                   </div>
                   <div class="group">
-                      <label>Typ Tovaru</label>
+                      <label>Item Category</label>
                       <select onchange="updateItemData(${item.id}, 'category', this.value)">
-                          <option value="clothing" ${item.category === 'clothing' ? 'selected' : ''}>Oblečenie / Bežný tovar (Štandard)</option>
-                          <option value="perfume" ${item.category === 'perfume' ? 'selected' : ''}>Parfém / Tekutiny (Special Liquid Line +35%)</option>
-                          <option value="battery" ${item.category === 'battery' ? 'selected' : ''}>Elektronika / Batérie (Battery Line +20%)</option>
-                          <option value="luxury" ${item.category === 'luxury' ? 'selected' : ''}>Luxus / Značka (Brand Sensitive +15%)</option>
+                          <option value="clothing" ${item.category === 'clothing' ? 'selected' : ''}>Clothing / Standard</option>
+                          <option value="perfume" ${item.category === 'perfume' ? 'selected' : ''}>Perfume / Liquid (Special Line +35%)</option>
+                          <option value="battery" ${item.category === 'battery' ? 'selected' : ''}>Electronics / Battery (Battery Line +20%)</option>
+                          <option value="luxury" ${item.category === 'luxury' ? 'selected' : ''}>Luxury / Brand (Brand Sensitive +15%)</option>
                       </select>
                   </div>
               </div>
               <div class="grid-2">
                   <div class="group">
-                      <label>Nákupná Cena</label>
+                      <label>Purchase Price</label>
                       <div class="currency-input">
                           <input type="number" value="${item.price}" oninput="updateItemData(${item.id}, 'price', parseFloat(this.value)||0)">
                           <select onchange="updateItemData(${item.id}, 'currency', this.value)">
@@ -908,18 +954,18 @@
                       </div>
                   </div>
                   <div class="group">
-                      <label>Čistá Váha (Gramy)</label>
+                      <label>Net Weight (Grams)</label>
                       <input type="number" value="${item.weight}" oninput="updateItemData(${item.id}, 'weight', parseFloat(this.value)||0)">
                   </div>
               </div>
               <div class="grid-2">
                   <div class="group">
-                      <label>Planovaná Predajná Cena (€)</label>
+                      <label>Planned Sell Price (€)</label>
                       <input type="number" value="${item.sellPrice}" oninput="updateItemData(${item.id}, 'sellPrice', parseFloat(this.value)||0)">
                   </div>
                   <div class="checkbox-item" style="margin-top: 22px;">
                       <input type="checkbox" id="box_${item.id}" ${item.addBox ? 'checked' : ''} onchange="updateItemData(${item.id}, 'addBox', this.checked)">
-                      <label for="box_${item.id}">Posielať vrátane krabice (+350g)</label>
+                      <label for="box_${item.id}">Include retail box (+350g)</label>
                   </div>
               </div>
           `;
@@ -1013,9 +1059,9 @@
       let statusEl = document.getElementById('c1_status');
       let riskBox = document.getElementById('c1_riskBox');
 
-      if (profit > 30) { statusEl.innerText = 'ŠPIČKOVÝ HAUL (HIGH MARGIN)'; statusEl.className = 'status-pill bg-green'; }
-      else if (profit >= 0) { statusEl.innerText = 'ZISKOVÝ HAUL'; statusEl.className = 'status-pill bg-green'; }
-      else { statusEl.innerText = 'STRATOVÝ HAUL'; statusEl.className = 'status-pill bg-red'; }
+      if (profit > 30) { statusEl.innerText = 'TOP HAUL (HIGH MARGIN)'; statusEl.className = 'status-pill bg-green'; }
+      else if (profit >= 0) { statusEl.innerText = 'PROFITABLE HAUL'; statusEl.className = 'status-pill bg-green'; }
+      else { statusEl.innerText = 'UNPROFITABLE HAUL'; statusEl.className = 'status-pill bg-red'; }
 
       riskBox.style.display = (totalWeightGrams > 10000 || hasSpecialLine) ? 'block' : 'none';
   }
@@ -1044,7 +1090,7 @@
       document.getElementById('v_roi').innerText = roi.toFixed(1) + '%';
 
       let statusEl = document.getElementById('v_status');
-      statusEl.innerText = profit >= 0 ? 'SUPER LOKÁLNY FLIP' : 'STRATOVÝ FLIP';
+      statusEl.innerText = profit >= 0 ? 'SUPER LOCAL FLIP' : 'UNPROFITABLE FLIP';
       statusEl.className = 'status-pill ' + (profit >= 0 ? 'bg-green' : 'bg-red');
   }
 </script>
